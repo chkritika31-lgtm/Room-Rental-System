@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - RoomFinder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">RoomFinder</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/properties">Properties</a>
+        <a href="/register-page">Register</a>
+    </nav>
+</header>
+
+<div class="form-box">
+
+    <h2>Login to Your Account</h2>
+
+    <form action="/login" method="POST">
+
+        <label>Email Address</label>
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+        >
+
+        <label>Password</label>
+        <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="button" onclick="togglePassword('password')">
+            Show / Hide Password
+        </button>
+
+        <br><br>
+
+        <button type="submit" class="btn">
+            Login
+        </button>
+
+    </form>
+
+    <p style="text-align:center; margin-top:15px;">
+        <a href="/forgot-password-page">Forgot Password?</a>
+    </p>
+
+    <p style="text-align:center; margin-top:15px;">
+        Don't have an account?
+        <a href="/register-page">Register Here</a>
+    </p>
+
+</div>
+
+<footer>
+    <p>© 2026 RoomFinder. All rights reserved.</p>
+</footer>
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>

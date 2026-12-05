@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Properties - RoomFinder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">RoomFinder</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Available Properties</h2>
+
+    <form action="/properties" method="GET">
+        <input type="text" name="location" placeholder="Search by location">
+        <input type="number" name="max_rent" placeholder="Maximum monthly rent">
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    <form onsubmit="return false;">
+        <div class="card-grid">
+
+            {% for property in properties %}
+            <div class="card">
+                <h3>{{ property.title }}</h3>
+                <p><strong>Location:</strong> {{ property.location }}</p>
+                <p><strong>Type:</strong> {{ property.property_type }}</p>
+                <p><strong>Monthly Rent:</strong> Rs. {{ property.monthly_rent }}</p>
+                <p><strong>Utilities:</strong> Rs. {{ property.utilities_cost }}</p>
+                <p><strong>Transport:</strong> Rs. {{ property.transport_cost }}</p>
+
+                <a href="/property/{{ property.property_id }}" class="btn">View Details</a>
+
+                <label>
+                    <input type="checkbox" name="compare" value="{{ property.property_id }}">
+                    Compare
+                </label>
+            </div>
+            {% else %}
+            <p>No properties available at the moment.</p>
+            {% endfor %}
+
+        </div>
+
+        <button type="button" class="btn" onclick="compareProperties()">
+            Compare Selected
+        </button>
+    </form>
+</div>
+
+<footer>© 2026 RoomFinder. All rights reserved.</footer>
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>

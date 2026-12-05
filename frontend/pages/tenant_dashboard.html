@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Dashboard - RoomFinder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">RoomFinder</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/properties">Find Rooms</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2>Tenant Dashboard</h2>
+    <p>Welcome! Find rooms and manage your rental requests.</p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Find Properties</h3>
+            <p>Search available rooms, flats and hostels.</p>
+            <a href="/properties" class="btn">Explore Properties</a>
+        </div>
+
+        <div class="card">
+            <h3>Compare Properties</h3>
+            <p>Compare monthly rent and additional expenses.</p>
+            <a href="/properties" class="btn">Compare Rooms</a>
+        </div>
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <p>View your account information.</p>
+            <a href="/profile" class="btn">View Profile</a>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:35px;">My Rental Requests</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Property</th>
+                <th>Location</th>
+                <th>Monthly Rent</th>
+                <th>Request Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for request in requests %}
+            <tr>
+                <td>{{ request.title }}</td>
+                <td>{{ request.location }}</td>
+                <td>Rs. {{ request.monthly_rent }}</td>
+                <td>{{ request.created_at }}</td>
+                <td>{{ request.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">You have not sent any rental requests.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<footer>© 2026 RoomFinder. All rights reserved.</footer>
+
+</body>
+</html>

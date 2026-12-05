@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - RoomFinder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">RoomFinder</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/properties">Properties</a>
+        <a href="/login-page">Login</a>
+    </nav>
+</header>
+
+<div class="form-box">
+    <h2>Create an Account</h2>
+
+    <form action="/register" method="POST">
+
+        <label>Full Name</label>
+        <input
+            type="text"
+            name="full_name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label>Email Address</label>
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label>Phone Number</label>
+        <input
+            type="tel"
+            name="phone"
+            placeholder="Enter your phone number"
+            required
+        >
+
+        <label>Password</label>
+        <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            minlength="6"
+            required
+        >
+
+        <label>Confirm Password</label>
+        <input
+            type="password"
+            name="confirm_password"
+            placeholder="Confirm your password"
+            minlength="6"
+            required
+        >
+
+        <label>Register As</label>
+        <select name="role" required>
+            <option value="tenant">Tenant</option>
+            <option value="owner">Property Owner</option>
+        </select>
+
+        <button type="submit" class="btn">Register</button>
+
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        Already have an account?
+        <a href="/login-page">Login here</a>
+    </p>
+</div>
+
+<footer>
+    <p>© 2026 RoomFinder. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

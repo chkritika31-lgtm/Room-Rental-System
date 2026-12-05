@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - RoomFinder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">RoomFinder Admin</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/properties">Properties</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2>Administrator Dashboard</h2>
+    <p>Manage users, property listings and rental requests.</p>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Total Users</h3>
+            <h2>{{ users|length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Properties</h3>
+            <h2>{{ properties|length }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Rental Requests</h3>
+            <h2>{{ requests|length }}</h2>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:35px;">Manage Users</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Update Role</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.user_id }}</td>
+                <td>{{ user.full_name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.phone }}</td>
+                <td>{{ user.role }}</td>
+                <td>
+                    <form action="/admin/user/{{ user.user_id }}/role" method="POST">
+                        <select name="role">
+                            <option value="tenant">Tenant</option>
+                            <option value="owner">Owner</option>
+                            <option value="admin">Admin</option>
+                        </select>
+
+                        <button type="submit" class="btn">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 style="margin-top:35px;">Manage Properties</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Property ID</th>
+                <th>Title</th>
+                <th>Location</th>
+                <th>Rent</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for property in properties %}
+            <tr>
+                <td>{{ property.property_id }}</td>
+                <td>{{ property.title }}</td>
+                <td>{{ property.location }}</td>
+                <td>Rs. {{ property.monthly_rent }}</td>
+                <td>{{ property.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No properties found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 style="margin-top:35px;">Rental Requests</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Request ID</th>
+                <th>Tenant</th>
+                <th>Property</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for request in requests %}
+            <tr>
+                <td>{{ request.request_id }}</td>
+                <td>{{ request.full_name }}</td>
+                <td>{{ request.title }}</td>
+                <td>{{ request.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No rental requests found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<footer>© 2026 RoomFinder. All rights reserved.</footer>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Properties - RoomFinder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">RoomFinder</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/properties">Properties</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Compare Properties</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Property</th>
+                <th>Location</th>
+                <th>Rent</th>
+                <th>Utilities</th>
+                <th>Transport</th>
+                <th>Total Monthly Cost</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for property in properties %}
+            <tr>
+                <td>{{ property.title }}</td>
+                <td>{{ property.location }}</td>
+                <td>Rs. {{ property.monthly_rent }}</td>
+                <td>Rs. {{ property.utilities_cost }}</td>
+                <td>Rs. {{ property.transport_cost }}</td>
+                <td>
+                    Rs. {{ property.monthly_rent + property.utilities_cost + property.transport_cost }}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No properties selected for comparison.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/properties" class="btn">Back to Properties</a>
+</div>
+
+<footer>© 2026 RoomFinder. All rights reserved.</footer>
+
+</body>
+</html>

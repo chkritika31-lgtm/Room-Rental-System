@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard - RoomFinder</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">RoomFinder</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/properties">Properties</a>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2>Property Owner Dashboard</h2>
+    <p>Welcome! Manage your properties and rental requests here.</p>
+
+    <div class="card">
+        <h3>Add New Property</h3>
+
+        <form action="/property/add" method="POST">
+
+            <label>Property Title</label>
+            <input type="text" name="title" placeholder="Enter property title" required>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe your property"></textarea>
+
+            <label>Property Type</label>
+            <select name="property_type" required>
+                <option value="">Select Type</option>
+                <option value="Room">Room</option>
+                <option value="Flat">Flat</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Hostel">Hostel</option>
+            </select>
+
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Enter location" required>
+
+            <label>Monthly Rent</label>
+            <input type="number" name="monthly_rent" min="0" required>
+
+            <label>Utilities Cost</label>
+            <input type="number" name="utilities_cost" min="0" value="0">
+
+            <label>Transport Cost</label>
+            <input type="number" name="transport_cost" min="0" value="0">
+
+            <label>Facilities</label>
+            <textarea name="facilities" placeholder="Water, Wi-Fi, Parking etc."></textarea>
+
+            <label>Sharing Available?</label>
+            <select name="sharing_available">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+
+            <button type="submit" class="btn">Add Property</button>
+
+        </form>
+    </div>
+
+    <h2 style="margin-top:35px;">My Properties</h2>
+
+    <div class="card-grid">
+        {% for property in properties %}
+        <div class="card">
+
+            <h3>{{ property.title }}</h3>
+            <p><strong>Location:</strong> {{ property.location }}</p>
+            <p><strong>Rent:</strong> Rs. {{ property.monthly_rent }}</p>
+            <p><strong>Status:</strong> {{ property.status }}</p>
+
+            <form action="/property/delete/{{ property.property_id }}" method="POST"
+                  onsubmit="return confirmDelete();">
+                <button type="submit" class="btn">Delete Property</button>
+            </form>
+
+        </div>
+        {% else %}
+        <p>You have not added any properties yet.</p>
+        {% endfor %}
+    </div>
+
+    <h2 style="margin-top:35px;">Rental Requests</h2>
+
+    <div class="card-grid">
+        {% for request in requests %}
+        <div class="card">
+
+            <h3>{{ request.title }}</h3>
+            <p><strong>Tenant:</strong> {{ request.full_name }}</p>
+            <p><strong>Email:</strong> {{ request.email }}</p>
+            <p><strong>Message:</strong> {{ request.message }}</p>
+            <p><strong>Status:</strong> {{ request.status }}</p>
+
+            {% if request.status == 'pending' %}
+            <form action="/rental-request/{{ request.request_id }}/status" method="POST">
+                <button type="submit" name="status" value="accepted" class="btn">
+                    Accept
+                </button>
+
+                <button type="submit" name="status" value="rejected" class="btn">
+                    Reject
+                </button>
+            </form>
+            {% endif %}
+
+        </div>
+        {% else %}
+        <p>No rental requests received.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+<footer>© 2026 RoomFinder. All rights reserved.</footer>
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>
